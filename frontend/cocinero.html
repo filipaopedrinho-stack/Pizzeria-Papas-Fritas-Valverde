@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzería Papas Fritas | Cocina</title>
+  <link rel="icon" type="image/png" href="img/logo-pizzeria.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-cocina">
+  <header class="cocina-topbar">
+    <!-- Marca del restaurante junto al nombre de esta pantalla. -->
+    <div class="cocina-marca">
+      <img class="cocina-logo" src="img/logo-pizzeria.png" alt="Pizzería Papas Fritas">
+      <div>
+        <p class="cocina-sobrelinea">GESTIÓN DE PEDIDOS</p>
+        <h1>Panel de cocina</h1>
+      </div>
+    </div>
+    <div class="user">
+      <span id="nombreUsuario"></span>
+      <span id="conexion" class="estado-conn">Conectando…</span>
+      <button class="sec" id="salir" type="button">Salir</button>
+    </div>
+  </header>
+  <main class="panel-cocina">
+    <section class="bienvenida-cocina">
+      <div>
+        <p class="cocina-sobrelinea">EN TIEMPO REAL</p>
+        <h2>Comandas de cocina</h2>
+        <p>Organiza cada pedido y mantén el servicio en marcha.</p>
+      </div>
+      <span class="bienvenida-detalle" aria-hidden="true">BUEN SERVICIO, BUEN SABOR</span>
+    </section>
+    <div class="grid cocina-grid">
+      <section class="columna-cocina pendientes">
+        <div class="columna-titulo">
+          <div>
+            <p class="cocina-sobrelinea">POR PREPARAR</p>
+            <h2>Pendientes</h2>
+          </div>
+          <span class="contador" id="cPend">0</span>
+        </div>
+        <div id="colPend"><p class="vacio">Esperando pedidos…</p></div>
+      </section>
+      <section class="columna-cocina en-preparacion">
+        <div class="columna-titulo">
+          <div>
+            <p class="cocina-sobrelinea">EN MARCHA</p>
+            <h2>En preparación</h2>
+          </div>
+          <span class="contador" id="cPrep">0</span>
+        </div>
+        <div id="colPrep"><p class="vacio">Esperando pedidos…</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cocinero.js"></script>
+</body>
+</html>

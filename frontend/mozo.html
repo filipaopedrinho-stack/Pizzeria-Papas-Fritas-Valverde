@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzería Papas Fritas | Panel del Mozo</title>
+  <link rel="icon" type="image/png" href="img/logo-pizzeria.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-mozo">
+  <header class="mozo-topbar">
+    <!-- Se comparte el encabezado de marca para mantener coherencia entre paneles. -->
+    <div class="cocina-marca">
+      <img class="cocina-logo" src="img/logo-pizzeria.png" alt="Pizzería Papas Fritas">
+      <div>
+        <p class="cocina-sobrelinea">GESTIÓN DE PEDIDOS</p>
+        <h1>Panel del Mozo</h1>
+      </div>
+    </div>
+    <div class="user">
+      <span id="nombreUsuario"></span>
+      <span id="conexion" class="estado-conn">Conectando…</span>
+      <button class="sec tema-toggle" id="toggleTema" type="button" aria-pressed="false">Modo oscuro</button>
+      <button class="sec" id="salir" type="button">Salir</button>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>Nuevo pedido</h2>
+        <label for="mesa">Mesa</label>
+        <select id="mesa"></select>
+        <label>Platos</label>
+        <div id="menu"></div>
+        <button id="confirmar" class="ok full" type="button">Confirmar pedido</button>
+      </section>
+      <section>
+        <h2 class="pedidos-titulo">Mis pedidos</h2>
+        <div id="pedidos"><p class="vacio">Aún no hay pedidos.</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mozo.js"></script>
+</body>
+</html>
